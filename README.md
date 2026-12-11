@@ -1,3 +1,57 @@
+# Census Income Prediction: Scalable ML Pipeline with FastAPI
+
+**GitHub repository:** https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPO-NAME  <!-- TODO: replace with your repository URL -->
+
+**Live API (Render):** https://YOUR-SERVICE-NAME.onrender.com  <!-- TODO: replace with your Render URL -->
+
+This project trains a Random Forest classifier on the UCI Census Income data to predict whether income is `>50K` or `<=50K`. It also tests the model, measures performance on data slices, serves predictions with FastAPI, and uses GitHub Actions for CI and Render for continuous deployment.
+
+## Project structure
+
+| Path | Purpose |
+|------|---------|
+| `data/census.csv` | Cleaned census data (spaces removed) |
+| `starter/ml/data.py` | `process_data` and the list of categorical features |
+| `starter/ml/model.py` | Train, inference, metrics, save/load and slice-performance functions |
+| `starter/train_model.py` | Trains the model, saves artifacts and writes `slice_output.txt` |
+| `model/model.pkl`, `model/encoder.pkl`, `model/lb.pkl` | Trained model and fitted preprocessing artifacts |
+| `slice_output.txt` | Metrics for every value of every categorical feature (test set) |
+| `model_card.md` | Model card |
+| `main.py` | FastAPI app: `GET /` (welcome) and `POST /data/` (inference) |
+| `tests/test_model.py`, `tests/test_api.py` | Unit tests for the model functions and the API |
+| `live_post.py` | Sends a POST request to the live API with `requests` |
+| `.github/workflows/ci.yml` | GitHub Actions: flake8 and pytest on Python 3.13 |
+| `screenshots/` | `continuous_integration.png`, `example.png`, `continuous_deployment.png`, `live_get.png`, `live_post.png` |
+
+## Usage (Python 3.13)
+
+```bash
+python3.13 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
+
+python -m starter.train_model        # train, save artifacts, write slice_output.txt
+flake8                               # lint
+pytest -v                            # tests
+python sanitycheck.py                # enter tests/test_api.py when prompted
+uvicorn main:app --reload            # API docs at http://127.0.0.1:8000/docs
+python live_post.py https://YOUR-SERVICE-NAME.onrender.com
+```
+
+## Continuous deployment (Render)
+
+Render web service settings (connected to this GitHub repository):
+
+* **Branch:** `master`
+* **Build command:** `pip install -r requirements.txt && pip install -e .`
+* **Start command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
+* **Environment variable:** `PYTHON_VERSION=3.13.18` (the same version as development)
+* **Auto-Deploy:** `After CI Checks Pass`. Render deploys only after the GitHub Actions flake8 and pytest checks succeed.
+
+---
+
+# Starter instructions
+
 Working in a command line environment is recommended for ease of use with git and dvc. If on Windows, WSL1 or 2 is recommended.
 
 The repository root is the project root. Run installation, tests, DVC, and deployment commands from here. `requirements.txt`, `setup.py`, `main.py`, `sanitycheck.py`, and `data/census.csv` are at the root. `starter/` contains the Python package; for example, import `process_data` with `from starter.ml.data import process_data`.

@@ -1,6 +1,18 @@
 import numpy as np
 from sklearn.preprocessing import LabelBinarizer, OneHotEncoder
 
+# Categorical features of the census dataset, shared by training and the API.
+CAT_FEATURES = [
+    "workclass",
+    "education",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native-country",
+]
+
 
 def process_data(
     X, categorical_features=[], label=None, training=True,
