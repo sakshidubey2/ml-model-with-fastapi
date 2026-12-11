@@ -1,8 +1,8 @@
 # Census Income Prediction: Scalable ML Pipeline with FastAPI
 
-**GitHub repository:** https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPO-NAME  <!-- TODO: replace with your repository URL -->
+**GitHub repository:** https://github.com/sakshidubey2/ml-model-with-fastapi 
 
-**Live API (Render):** https://YOUR-SERVICE-NAME.onrender.com  <!-- TODO: replace with your Render URL -->
+**Live API (Render):** https://ml-model-with-fastapi-duaw.onrender.com/
 
 This project trains a Random Forest classifier on the UCI Census Income data to predict whether income is `>50K` or `<=50K`. It also tests the model, measures performance on data slices, serves predictions with FastAPI, and uses GitHub Actions for CI and Render for continuous deployment.
 
