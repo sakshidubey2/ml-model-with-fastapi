@@ -10,9 +10,9 @@ import sys
 
 import requests
 
-# Replace with the URL of your deployed Render service, or pass it as an
+# URL of the deployed Render service. Override it by passing a URL as an
 # argument / LIVE_API_URL environment variable.
-DEFAULT_URL = "https://YOUR-SERVICE-NAME.onrender.com"
+DEFAULT_URL = "https://ml-model-with-fastapi-duaw.onrender.com"
 
 SAMPLE = {
     "age": 52,

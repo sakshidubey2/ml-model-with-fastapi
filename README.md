@@ -35,7 +35,7 @@ flake8                               # lint
 pytest -v                            # tests
 python sanitycheck.py                # enter tests/test_api.py when prompted
 uvicorn main:app --reload            # API docs at http://127.0.0.1:8000/docs
-python live_post.py https://YOUR-SERVICE-NAME.onrender.com
+python live_post.py https://ml-model-with-fastapi-duaw.onrender.com
 ```
 
 ## Continuous deployment (Render)
